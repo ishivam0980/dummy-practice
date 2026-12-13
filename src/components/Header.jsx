@@ -1,15 +1,13 @@
 import React from 'react'
 
-function Header() {
+function Header({theme,toggleTheme}) {
 
-    //create useState for dark mode toggle and implement its functionality
-
-    function toggleTheme(){
-
+        function handleClick(){
+        toggleTheme();
     }
   return (
 
-    <div className="main-header text-amber-300">
+    <div className={`main-header text-amber-300 bg-${theme}-300`}>
     <div className="title">
     <h1>React Playground</h1>
     </div>
@@ -18,7 +16,7 @@ function Header() {
     
    </div>
    <div className="btn">
-    <button onClick={toggleTheme} className='btn bg-amber-950' >Dark Mode Toggle</button>
+    <button onClick={handleClick} className='btn bg-amber-950' >Dark Mode Toggle</button>
    </div>
     </div>
   )

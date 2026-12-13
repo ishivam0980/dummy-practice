@@ -1,7 +1,8 @@
 import React from 'react'
 import {useState} from 'react'
+import {counterColorClasses, themeClasses} from './colorClasses.js'
 
-function Counter() {
+function Counter({theme,counterColor}) {
     const [counter,setCounter]=useState(0);
     function handleChange(change){
         if(change===0){
@@ -13,13 +14,14 @@ function Counter() {
             setCounter(prev=>prev+1)
         }
     }
+
   return (
     <div className='main'>
-        <div className="counter">{counter}</div>
-        <div className="controls">
-            <button className="decrement-btn" onClick={()=>handleChange(-1)}>- Decrement</button>
-            <button className="reset-btn" onClick={()=>handleChange(0)}>Reset</button>
-            <button className="increment-btn" onClick={()=>handleChange(1)}>+ Increment</button>
+        <div className={`counter ${themeClasses[theme]}`}>{counter}</div>
+       <div className="controls" >
+            <button className={`decrement-btn ${counterColorClasses[counterColor]}`} onClick={()=>handleChange(-1)}>- Decrement</button>
+            <button className={`reset-btn ${counterColorClasses[counterColor]}`} onClick={()=>handleChange(0)}>Reset</button>
+            <button className={`increment-btn ${counterColorClasses[counterColor]}`} onClick={()=>handleChange(1)}>+ Increment</button>
         </div>
     </div>
   )
